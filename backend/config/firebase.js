@@ -1,11 +1,8 @@
-var admin = require("firebase-admin");
+import { initializeApp, cert } from "firebase-admin/app";
+import serviceAccount from "../serviceAccountKey.json" with { type: "json" };
 
-var serviceAccount = require("../serviceAccountKey.json");
-
-const firebase = () => {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
-};
+const firebase = initializeApp({
+  credential: cert(serviceAccount),
+});
 
 export default firebase;

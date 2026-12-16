@@ -1,6 +1,6 @@
-import firebase from "../config/firebase";
+import firebase from "../config/firebase.js";
 import { getAuth } from "firebase-admin/auth";
-import User from "../Module/user.model";
+import User from "../Module/user.model.js";
 import jwt from "jsonwebtoken";
 
 export const login = async (req, res) => {
@@ -64,6 +64,17 @@ export const logout = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "error found logout controller",
+    });
+  }
+};
+
+export const mydata = async (req, res) => {
+  try {
+    const user = req.user;
+    return res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({
+      message: "error found mydata controller",
     });
   }
 };

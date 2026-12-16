@@ -25,7 +25,7 @@ const userSchema = new mongoose.Schema(
       default: "",
     },
   },
-  { timestamps: trur },
+  { timestamps: true },
 );
 
 const User = mongoose.model("userSchema", userSchema);
